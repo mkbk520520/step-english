@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<title>一步英语：从零开始</title>
+<style>
+  :root {
+    --ink: #1d2942;
+    --muted: #66718a;
+    --blue: #365bd6;
+    --blue-dark: #2849b4;
+    --pale: #edf2ff;
+    --line: #e5e9f2;
+    --bg: #f5f7fc;
+    --white: #fff;
+    --green: #17805b;
+    --red: #b64949;
+    --shadow: 0 10px 30px rgba(34, 49, 89, .07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+
+  button, textarea { font: inherit; }
+  button { cursor: pointer; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, .96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+
+  .bar-inner {
+    max-width: 1120px;
+    min-height: 72px;
+    padding: 10px 20px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, #4269e8, #263fa7);
+    font-size: 17px;
+  }
+
+  .brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+  }
+
+  .nav-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 13px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .nav-btn.active, .nav-btn:hover {
+    background: var(--pale);
+    color: var(--blue-dark);
+  }
+
+  .shell {
+    max-width: 1120px;
+    padding: 26px 20px 48px;
+    margin: auto;
+    min-height: calc(100vh - 140px);
+  }
+
+  .hero {
+    padding: 27px 30px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(125deg, #263e9f, #4568e3);
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 25px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+
+  .hero h1 { margin: 4px 0 8px; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; }
+  .hero p { margin: 0; color: rgba(255,255,255,.84); max-width: 690px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 1px; opacity: .8; }
+  .hero-stat { padding: 6px 0; }
+  .hero-stat strong { display: block; font-size: 26px; }
+  .hero-stat small { color: rgba(255,255,255,.78); }
+  .progress {
+    width: 100%;
+    height: 9px;
+    margin: 8px 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.25);
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #9ce8c8;
+  }
+
+  .lesson-nav {
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .nav-group, .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .muted { color: var(--muted); }
+  .small-text { font-size: 13px; color: var(--muted); }
+  .page-heading { margin: 5px 0 18px; }
+  .page-heading h1 { margin: 0 0 5px; font-size: 30px; }
+  .page-heading p { margin: 0; color: var(--muted); }
+
+  .card {
+    padding: 22px;
+    margin: 15px 0;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 { margin: 0 0 6px; font-size: 20px; }
+  .card h3 { margin: 0; font-size: 17px; }
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .step-number {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--blue-dark);
+    background: var(--pale);
+    font-weight: 800;
+  }
+
+  .dialogue-list { display: grid; gap: 8px; }
+  .dialogue-line {
+    display: grid;
+    grid-template-columns: 40px 1fr 42px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: #f8f9fd;
+    border-radius: 11px;
+  }
+  .speaker {
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .english { font-weight: 700; }
+  .translation { color: var(--muted); font-size: 14px; }
+  .phrase-list { display: grid; gap: 9px; }
+  .phrase-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f0f2f7;
+    padding: 7px 0;
+  }
+  .phrase-row:last-child { border-bottom: 0; }
+  .phrase-row small { display: block; color: var(--muted); }
+
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .word-card {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcfcfe;
+  }
+  .word-card strong { display: block; }
+  .word-card small { display: block; margin: 2px 0; color: var(--muted); }
+  .word-example { color: #53617b; font-size: 13px; }
+
+  .grammar {
+    padding: 15px 17px;
+    border-left: 4px solid #6580e7;
+    border-radius: 9px;
+    background: #f4f6ff;
+    white-space: pre-line;
+  }
+
+  .task-prompt {
+    margin: 8px 0 13px;
+    font-weight: 700;
+  }
+
+  .text-box {
+    width: 100%;
+    min-height: 108px;
+    padding: 12px 14px;
+    resize: vertical;
+    border: 1px solid #d9deeb;
+    border-radius: 12px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+  }
+  .text-box:focus {
+    border-color: #7891eb;
+    box-shadow: 0 0 0 3px rgba(54,91,214,.1);
+  }
+
+  .option-list { display: grid; gap: 8px; }
+  .option {
+    width: 100%;
+    padding: 11px 13px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--ink);
+    background: white;
+  }
+  .option:hover:not(:disabled) { border-color: #93a5ec; background: #f8f9ff; }
+  .option.chosen { border-color: #6a82df; background: #f2f5ff; }
+  .option.correct { border-color: #4eae87; background: #effaf5; }
+  .feedback {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #f1f7f5;
+    color: #24634f;
+  }
+  .feedback.error { color: #8b4545; background: #fff4f2; }
+
+  .primary, .secondary, .light-button, .danger {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 750;
+  }
+  .primary { color: white; background: var(--blue); }
+  .primary:hover:not(:disabled) { background: var(--blue-dark); }
+  .secondary { color: var(--blue-dark); background: var(--pale); }
+  .light-button { color: var(--ink); background: #f0f2f7; }
+  .danger { color: #984545; background: #fff0ee; }
+  button:disabled { opacity: .48; cursor: not-allowed; }
+
+  .finish-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 2px;
+  }
+
+  .module {
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: white;
+    box-shadow: var(--shadow);
+  }
+  .module-head {
+    padding: 17px 19px;
+    background: #fafbff;
+    border-bottom: 1px solid var(--line);
+  }
+  .module-head h2 { margin: 0 0 3px; font-size: 18px; }
+  .module-head p { margin: 0; color: var(--muted); font-size: 14px; }
+  .lesson-row {
+    width: 100%;
+    padding: 13px 18px;
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    gap: 11px;
+    border: 0;
+    border-bottom: 1px solid #f0f2f6;
+    text-align: left;
+    background: white;
+    color: var(--ink);
+  }
+  .lesson-row:last-child { border-bottom: 0; }
+  .lesson-row:hover, .lesson-row.selected { background: #f7f8ff; }
+  .lesson-row small { display: block; color: var(--muted); }
+  .lesson-num {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--blue-dark);
+    background: var(--pale);
+    font-weight: 800;
+  }
+  .status { font-size: 13px; color: var(--muted); }
+
+  .flashcard {
+    max-width: 650px;
+    margin: 18px auto;
+    padding: 34px 26px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--shadow);
+  }
+  .flashcard h2 { margin: 10px 0; font-size: clamp(30px, 6vw, 44px); }
+  .flashcard .back {
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f6f8ff;
+  }
+  .flashcard .translation-big { font-size: 21px; font-weight: 800; }
+  .flash-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .empty-state {
+    padding: 35px 22px;
+    text-align: center;
+    border: 1px dashed #cbd2e1;
+    border-radius: 16px;
+    background: white;
+  }
+
+  .schedule {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .schedule th, .schedule td {
+    padding: 11px 9px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .schedule th { color: var(--muted); font-size: 13px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--blue-dark); font-weight: 700; }
+
+  .notice {
+    padding: 14px 16px;
+    border: 1px solid #f1dfac;
+    border-radius: 12px;
+    background: #fff9e9;
+    color: #6c5826;
+  }
+
+  footer {
+    padding: 17px 20px 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .bar-inner { align-items: flex-start; flex-direction: column; gap: 7px; }
+    nav { justify-content: flex-start; width: 100%; }
+    .nav-btn { padding: 8px 10px; font-size: 13px; }
+    .shell { padding: 17px 13px 35px; }
+    .hero { grid-template-columns: 1fr; padding: 21px; gap: 13px; }
+    .hero-stat { max-width: 320px; }
+    .card { padding: 17px; }
+    .word-grid { grid-template-columns: 1fr; }
+    .lesson-nav { align-items: flex-start; }
+    .finish-row { align-items: flex-start; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand">
+      <div class="logo">Go</div>
+      <div>一步英语<small>从零开始 · 每天练一点</small></div>
+    </div>
+    <nav aria-label="主导航">
+      <button class="nav-btn" data-page="learn">今日学习</button>
+      <button class="nav-btn" data-page="course">课程目录</button>
+      <button class="nav-btn" data-page="review">词卡复习</button>
+      <button class="nav-btn" data-page="roadmap">学习路线</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="shell"></main>
+
+<footer>学习进度和练习文本保存在当前浏览器。换设备或清除浏览器数据后，进度不会自动同步。</footer>
+
+<script>
+const lessons = [
+  {
+    id: 1, level: "A0", title: "打招呼与自我介绍",
+    goal: "用三句话说出名字、来自哪里，并回应初次见面。",
+    dialogue: [
+      ["A", "Hi, I'm Alex."], ["B", "Hello, I'm Lin."],
+      ["A", "Nice to meet you."], ["B", "Nice to meet you, too."]
+    ],
+    phrases: [
+      ["I'm ...", "我是……"],
+      ["I'm from China.", "我来自中国。"],
+      ["Nice to meet you.", "很高兴认识你。"]
+    ],
+    words: [
+      ["hello", "你好", "Hello, Lin!"],
+      ["name", "名字", "My name is Lin."],
+      ["from", "来自", "I'm from China."],
+      ["meet", "见到；认识", "Nice to meet you."]
+    ],
+    grammar: "I am 可以缩写为 I'm。介绍身份或状态时可以说 I am...。\n问姓名：What's your name?  回答：My name is...。",
+    prompt: "不看范例，说三句话：问候、姓名、来自哪里。",
+    model: "Hi, I'm Mei. I'm from China. Nice to meet you.",
+    keywords: ["hi", "i'm", "from", "nice to meet"],
+    writing: "写三句英语自我介绍。",
+    quiz: {
+      q: "I'm ___ China.",
+      options: ["from", "at", "is"], answer: 0,
+      why: "from 表示来自某地：I'm from China."
+    }
+  },
+  {
+    id: 2, level: "A0", title: "拼写姓名与礼貌提问",
+    goal: "请别人拼写、重复或放慢说话，并能拼出自己的名字。",
+    dialogue: [
+      ["A", "Could you spell your name?"], ["B", "Sure. L-I-N."],
+      ["A", "Could you say that again, please?"], ["B", "L-I-N. You're welcome."]
+    ],
+    phrases: [
+      ["How do you spell that?", "那个怎么拼？"],
+      ["Could you say that again, please?", "你可以再说一遍吗？"],
+      ["Could you speak more slowly?", "你可以说慢一点吗？"]
+    ],
+    words: [
+      ["spell", "拼写", "Can you spell your name?"],
+      ["letter", "字母", "The first letter is L."],
+      ["repeat", "重复", "Could you repeat that?"],
+      ["slowly", "慢慢地", "Please speak slowly."]
+    ],
+    grammar: "Could you + 动词原形……？是礼貌请求。\n例如：Could you repeat that? / Could you spell your name?",
+    prompt: "说出自己的名字，并用英语拼写；再礼貌地请对方重复一次。",
+    model: "My name is Mei. M-E-I. Could you repeat that, please?",
+    keywords: ["my name", "spell", "repeat"],
+    writing: "写一句请别人拼写名字的话，再写一句请别人重复的话。",
+    quiz: {
+      q: "Could you ___ your last name?",
+      options: ["spells", "spell", "spelling"], answer: 1,
+      why: "Could you 后面接动词原形：Could you spell...?"
+    }
+  },
+  {
+    id: 3, level: "A0", title: "数字、时间与日常安排",
+    goal: "说出常见时间，并简单介绍早晨和晚上的安排。",
+    dialogue: [
+      ["A", "What time do you get up?"], ["B", "I get up at seven."],
+      ["A", "When do you study English?"], ["B", "In the evening."]
+    ],
+    phrases: [
+      ["What time do you get up?", "你几点起床？"],
+      ["I get up at seven.", "我七点起床。"],
+      ["I study in the evening.", "我晚上学习。"]
+    ],
+    words: [
+      ["time", "时间", "What time is it?"],
+      ["early", "早；提早", "I get up early."],
+      ["morning", "早晨", "I study in the morning."],
+      ["evening", "晚上", "See you this evening."]
+    ],
+    grammar: "具体时刻前通常用 at：at seven。\n一天中的时间段前常用 in：in the morning / in the evening。\n星期几前通常用 on：on Monday。",
+    prompt: "说说你几点起床、什么时候学习、几点睡觉。",
+    model: "I get up at seven. I study English in the evening. I go to bed at eleven.",
+    keywords: ["get up", "at", "study", "in the evening"],
+    writing: "写三句，介绍你一天中的时间安排。",
+    quiz: {
+      q: "I get up ___ 7:00.",
+      options: ["in", "at", "on"], answer: 1,
+      why: "具体时刻前用 at：at 7:00."
+    }
+  },
+  {
+    id: 4, level: "A0", title: "家庭与身边的人",
+    goal: "介绍家人，并使用 my、his、her 等表达所属关系。",
+    dialogue: [
+      ["A", "Who is she?"], ["B", "She's my sister."],
+      ["A", "What's her name?"], ["B", "Her name is Lily."]
+    ],
+    phrases: [
+      ["This is my family.", "这是我的家人。"],
+      ["I have one brother.", "我有一个哥哥／弟弟。"],
+      ["Her name is Lily.", "她的名字叫 Lily。"]
+    ],
+    words: [
+      ["family", "家庭；家人", "My family is small."],
+      ["sister", "姐妹", "I have one sister."],
+      ["brother", "兄弟", "His brother is tall."],
+      ["parents", "父母", "I live with my parents."]
+    ],
+    grammar: "have / has 表示“有”：I have、you have、he has、she has。\nmy = 我的；his = 他的；her = 她的。",
+    prompt: "介绍一两位家人：你们是什么关系、叫什么名字。",
+    model: "I have a small family. I live with my parents. I have one sister.",
+    keywords: ["family", "parents", "sister", "have"],
+    writing: "写三句介绍你的家人或朋友。",
+    quiz: {
+      q: "Tom has a sister. ___ name is Lily.",
+      options: ["His", "Her", "Their"], answer: 1,
+      why: "sister 是女性，用 her：Her name is Lily."
+    }
+  },
+  {
+    id: 5, level: "A1", title: "日常习惯与工作学习",
+    goal: "介绍每天的习惯，并询问别人通常做什么。",
+    dialogue: [
+      ["A", "Do you work near here?"], ["B", "Yes, I do."],
+      ["A", "What time do you start?"], ["B", "I start at eight."]
+    ],
+    phrases: [
+      ["What do you do every day?", "你每天做什么？"],
+      ["I usually start at eight.", "我通常八点开始。"],
+      ["I don't work on Sundays.", "我星期天不上班。"]
+    ],
+    words: [
+      ["usually", "通常", "I usually walk to work."],
+      ["start", "开始", "Classes start at nine."],
+      ["finish", "结束", "I finish work at five."],
+      ["every day", "每天", "I practice every day."]
+    ],
+    grammar: "一般现在时常用来谈习惯：I work、They work。\nhe / she / it 的动词通常加 -s：He works、She starts。\n否定和提问常用 do / does。",
+    prompt: "介绍你每天做的一件事，以及通常几点开始。",
+    model: "I usually get up at seven. I study English every day. I finish work at five.",
+    keywords: ["usually", "every day", "study", "finish"],
+    writing: "写四句，介绍一个工作日的日常安排。",
+    quiz: {
+      q: "He ___ to work at eight.",
+      options: ["go", "goes", "going"], answer: 1,
+      why: "一般现在时中，主语 he 后通常用 goes。"
+    }
+  },
+  {
+    id: 6, level: "A1", title: "咖啡店点单",
+    goal: "礼貌地点饮料或食物，并询问价格。",
+    dialogue: [
+      ["A", "I'd like a coffee, please."], ["B", "Small or large?"],
+      ["A", "A small coffee, please."], ["B", "Anything else?"]
+    ],
+    phrases: [
+      ["I'd like ..., please.", "我想要……，谢谢。"],
+      ["Can I have some water?", "可以给我一些水吗？"],
+      ["Could I have the bill, please?", "可以给我账单吗？"]
+    ],
+    words: [
+      ["menu", "菜单", "Can I see the menu?"],
+      ["order", "点单；订单", "Are you ready to order?"],
+      ["water", "水", "Could I have some water?"],
+      ["bill", "账单", "Could I have the bill?"]
+    ],
+    grammar: "I'd like 是 I would like 的缩写，比 I want 更礼貌。\n例如：I'd like a tea. / I'd like some water.",
+    prompt: "模拟点一杯饮料，再礼貌地问能否要一些水。",
+    model: "I'd like a small coffee, please. Can I have some water, too?",
+    keywords: ["i'd like", "please", "water"],
+    writing: "写一段两三句的咖啡店点单对话。",
+    quiz: {
+      q: "I'd ___ a cup of tea, please.",
+      options: ["like", "likes", "liking"], answer: 0,
+      why: "I'd like 是固定的礼貌表达。"
+    }
+  },
+  {
+    id: 7, level: "A1", title: "城市地点与问路",
+    goal: "询问地点，并听懂直走、左转等简单方向。",
+    dialogue: [
+      ["A", "Excuse me, where is the station?"], ["B", "Go straight."],
+      ["A", "Do I turn left?"], ["B", "Yes. It's next to the bank."]
+    ],
+    phrases: [
+      ["Where is the station?", "车站在哪里？"],
+      ["Go straight and turn left.", "直走然后左转。"],
+      ["It's next to the bank.", "它在银行旁边。"]
+    ],
+    words: [
+      ["station", "车站", "The station is near here."],
+      ["straight", "直地；笔直地", "Go straight for two minutes."],
+      ["left", "左边", "Turn left at the light."],
+      ["next to", "在……旁边", "The café is next to the bank."]
+    ],
+    grammar: "问地点：Where is...? / Where are...?\n表达位置：next to（旁边）、across from（对面）、between（在两者之间）。",
+    prompt: "用英语告诉别人怎样从车站走到银行。",
+    model: "Go straight for two minutes. Turn left. The bank is next to the station.",
+    keywords: ["go straight", "turn left", "next to"],
+    writing: "写两三句，介绍一个你熟悉地点的位置。",
+    quiz: {
+      q: "The bank is ___ the supermarket and the café.",
+      options: ["between", "under", "behind"], answer: 0,
+      why: "between A and B 表示在 A 和 B 之间。"
+    }
+  },
+  {
+    id: 8, level: "A1", title: "购物与数量",
+    goal: "询问价格、尺寸和数量，并做简单购买决定。",
+    dialogue: [
+      ["A", "How much is this shirt?"], ["B", "It's thirty dollars."],
+      ["A", "Do you have a medium?"], ["B", "Yes. Would you like to try it on?"]
+    ],
+    phrases: [
+      ["How much is this?", "这个多少钱？"],
+      ["Do you have a larger size?", "有大一点的尺码吗？"],
+      ["I'll take it.", "我买这个。"]
+    ],
+    words: [
+      ["price", "价格", "The price is too high."],
+      ["size", "尺寸；尺码", "What size do you need?"],
+      ["cheap", "便宜的", "This one is cheaper."],
+      ["try on", "试穿", "Can I try it on?"]
+    ],
+    grammar: "How much...? 常问价格或不可数名词数量。\nHow many...? 常问可数名词数量：How many apples?\n比较两样东西：cheaper、larger。",
+    prompt: "模拟买衣服：问价格、问尺码，然后决定买不买。",
+    model: "How much is this shirt? Do you have a medium? Great, I'll take it.",
+    keywords: ["how much", "size", "i'll take"],
+    writing: "写一段三句的购物对话。",
+    quiz: {
+      q: "How ___ apples do you need?",
+      options: ["much", "many", "any"], answer: 1,
+      why: "apples 是可数名词复数，用 How many...? "
+    }
+  },
+  {
+    id: 9, level: "A2", title: "讲述上周末发生的事",
+    goal: "用过去时说说去过哪里、做过什么。",
+    dialogue: [
+      ["A", "What did you do last weekend?"], ["B", "I visited my friend."],
+      ["A", "Did you go anywhere else?"], ["B", "We went to a small café."]
+    ],
+    phrases: [
+      ["What did you do?", "你做了什么？"],
+      ["I visited my friend.", "我去看了朋友。"],
+      ["We went to a café.", "我们去了咖啡馆。"]
+    ],
+    words: [
+      ["weekend", "周末", "What did you do this weekend?"],
+      ["visited", "拜访了；参观了", "I visited my aunt."],
+      ["went", "去了", "We went to the park."],
+      ["watched", "看了", "I watched a movie."]
+    ],
+    grammar: "一般过去时描述已经发生的事：visit → visited，watch → watched。\n提问时常用 Did + 主语 + 动词原形：Did you go...? 答句用 went，不用 did went。",
+    prompt: "说说上周末你做的一两件事。",
+    model: "Last weekend, I visited my friend. We went to a café and watched a movie.",
+    keywords: ["last weekend", "visited", "went", "watched"],
+    writing: "写四句，介绍一个已经过去的周末。",
+    quiz: {
+      q: "We ___ a movie last night.",
+      options: ["watch", "watched", "watches"], answer: 1,
+      why: "last night 指过去，watch 的过去式是 watched。"
+    }
+  },
+  {
+    id: 10, level: "A2", title: "计划、邀请与改时间",
+    goal: "说明近期计划，邀请别人，并礼貌地改约时间。",
+    dialogue: [
+      ["A", "What are you going to do this weekend?"], ["B", "I'm going to see a movie."],
+      ["A", "Would you like to come?"], ["B", "Sure. How about Saturday?"]
+    ],
+    phrases: [
+      ["I'm going to ...", "我打算……"],
+      ["Would you like to come?", "你愿意一起来吗？"],
+      ["How about Friday?", "星期五怎么样？"]
+    ],
+    words: [
+      ["plan", "计划", "What's your plan for tomorrow?"],
+      ["invite", "邀请", "I'd like to invite you."],
+      ["available", "有空的", "Are you available on Friday?"],
+      ["weekend", "周末", "Have a nice weekend."]
+    ],
+    grammar: "近期计划可以用 be going to + 动词原形：I'm going to study。\n邀请：Would you like to...? 接受：Sure. 婉拒：Sorry, I'm busy.",
+    prompt: "邀请朋友周末看电影；如果对方没空，提议另一个时间。",
+    model: "I'm going to see a movie on Saturday. Would you like to come? How about Sunday?",
+    keywords: ["going to", "would you like", "how about"],
+    writing: "写一条英语消息，邀请朋友周末一起做一件事。",
+    quiz: {
+      q: "I'm ___ visit my aunt this weekend.",
+      options: ["go to", "going to", "going"], answer: 1,
+      why: "be going to 后接动词原形：I'm going to visit..."
+    }
+  },
+  {
+    id: 11, level: "A2", title: "旅行中遇到问题",
+    goal: "在车站或机场求助，询问信息并说明自己需要什么。",
+    dialogue: [
+      ["A", "Excuse me, I can't find gate eight."], ["B", "Can I see your boarding pass?"],
+      ["A", "Here it is. Could you tell me where to go?"], ["B", "Go straight and turn right."]
+    ],
+    phrases: [
+      ["Could you tell me where ... is?", "你能告诉我……在哪里吗？"],
+      ["I need to find my gate.", "我需要找到登机口。"],
+      ["Can you help me?", "你能帮帮我吗？"]
+    ],
+    words: [
+      ["gate", "登机口；大门", "Where is gate eight?"],
+      ["boarding pass", "登机牌", "Here is my boarding pass."],
+      ["flight", "航班", "My flight leaves at six."],
+      ["help", "帮助", "Could you help me, please?"]
+    ],
+    grammar: "can / could 可以表达能力或请求；could 通常更礼貌。\nneed to + 动词原形表示“需要做某事”：I need to find my gate.",
+    prompt: "模拟在机场问登机口在哪里，并请工作人员告诉你怎么走。",
+    model: "Excuse me, I need to find gate eight. Could you tell me where to go?",
+    keywords: ["need to", "could you tell me", "gate"],
+    writing: "写三句，在机场向工作人员求助。",
+    quiz: {
+      q: "Could you ___ me where gate 8 is?",
+      options: ["tell", "tells", "telling"], answer: 0,
+      why: "Could you 后面接动词原形 tell。"
+    }
+  },
+  {
+    id: 12, level: "A2", title: "身体不舒服与给建议",
+    goal: "描述常见症状，并听懂简单建议。",
+    dialogue: [
+      ["A", "What's wrong?"], ["B", "I have a sore throat."],
+      ["A", "You should drink some water."], ["B", "Thanks. I will."]
+    ],
+    phrases: [
+      ["I have a headache.", "我头疼。"],
+      ["You should get some rest.", "你应该休息一下。"],
+      ["I don't feel well.", "我觉得不舒服。"]
+    ],
+    words: [
+      ["headache", "头痛", "I have a headache."],
+      ["sore throat", "喉咙痛", "She has a sore throat."],
+      ["rest", "休息", "You need some rest."],
+      ["medicine", "药", "Take the medicine with water."]
+    ],
+    grammar: "should + 动词原形，用来给建议：You should rest。\nhave to + 动词原形，常表示必须做某事：I have to see a doctor.",
+    prompt: "说出一种症状，并给朋友一条简单建议。",
+    model: "I don't feel well. I have a headache. I should get some rest.",
+    keywords: ["don't feel well", "headache", "should", "rest"],
+    writing: "写一段简短对话：一个人不舒服，另一个人给建议。",
+    quiz: {
+      q: "You ___ drink more water.",
+      options: ["should", "shouldn't to", "are"], answer: 0,
+      why: "should 后接动词原形：should drink。"
+    }
+  },
+  {
+    id: 13, level: "B1 入门", title: "谈经历：我试过什么",
+    goal: "介绍人生经历，并说明事情发生的具体时间。",
+    dialogue: [
+      ["A", "Have you ever tried sushi?"], ["B", "Yes, I have."],
+      ["A", "When did you try it?"], ["B", "I tried it last year."]
+    ],
+    phrases: [
+      ["Have you ever ...?", "你曾经……过吗？"],
+      ["I've never tried that.", "我从来没试过那个。"],
+      ["I did it last year.", "我去年做过这件事。"]
+    ],
+    words: [
+      ["ever", "曾经", "Have you ever been to New York?"],
+      ["never", "从未", "I've never tried it."],
+      ["experience", "经历；体验", "It was a great experience."],
+      ["recently", "最近", "I've been busy recently."]
+    ],
+    grammar: "现在完成时：have / has + 过去分词，常用于谈经历，时间不具体：Have you ever tried it?\n明确过去时间常用一般过去时：I tried it last year.",
+    prompt: "介绍一种你做过或没做过的事，并说出具体时间。",
+    model: "I've tried sushi before. I first tried it last year, and I liked it.",
+    keywords: ["i've tried", "last year", "experience", "liked"],
+    writing: "写四句，介绍一次新的经历以及你的感受。",
+    quiz: {
+      q: "Have you ever ___ sushi?",
+      options: ["eat", "ate", "eaten"], answer: 2,
+      why: "现在完成时用 have + 过去分词：have eaten。"
+    }
+  },
+  {
+    id: 14, level: "B1 入门", title: "讲一个小故事",
+    goal: "描述一件正在发生的事，以及后来发生的转折。",
+    dialogue: [
+      ["A", "What happened yesterday?"], ["B", "I was walking home."],
+      ["A", "Then what happened?"], ["B", "It started to rain, so I ran home."]
+    ],
+    phrases: [
+      ["I was walking home when ...", "我正在回家时……"],
+      ["Suddenly, it started to rain.", "突然，开始下雨了。"],
+      ["In the end, ...", "最后……"]
+    ],
+    words: [
+      ["suddenly", "突然", "Suddenly, the lights went out."],
+      ["while", "当……的时候", "I listened to music while I cooked."],
+      ["happen", "发生", "What happened next?"],
+      ["in the end", "最后", "In the end, everything was fine."]
+    ],
+    grammar: "过去进行时 was / were + 动词-ing，描述当时正在进行的背景。\n一般过去时描述发生的事件：I was walking when it started to rain.",
+    prompt: "讲一个两三句的小故事：当时你正在做什么，后来发生了什么。",
+    model: "I was walking home when it started to rain. I ran to a shop. In the end, my friend gave me an umbrella.",
+    keywords: ["was walking", "when", "started", "in the end"],
+    writing: "写一个小故事，至少用一次 when 或 while。",
+    quiz: {
+      q: "I ___ home when it started to rain.",
+      options: ["walked", "was walking", "am walking"], answer: 1,
+      why: "was walking 描述下雨前正在进行的动作。"
+    }
+  },
+  {
+    id: 15, level: "B1 入门", title: "表达观点并说明原因",
+    goal: "表达简单观点、比较两种选择，并说出理由。",
+    dialogue: [
+      ["A", "Which do you prefer, the bus or the train?"], ["B", "I prefer the train."],
+      ["A", "Why?"], ["B", "Because it's more comfortable."]
+    ],
+    phrases: [
+      ["I think ... because ...", "我认为……，因为……"],
+      ["I prefer ... to ...", "相比……，我更喜欢……"],
+      ["In my opinion, ...", "在我看来，……"]
+    ],
+    words: [
+      ["prefer", "更喜欢", "I prefer tea to coffee."],
+      ["comfortable", "舒服的；舒适的", "The train is comfortable."],
+      ["convenient", "方便的", "Online shopping is convenient."],
+      ["reason", "原因", "What's the main reason?"]
+    ],
+    grammar: "用 because 说明原因：I prefer the train because it's comfortable。\n比较形容词：fast → faster；comfortable → more comfortable。",
+    prompt: "选择公交、地铁或火车中的一种，说说你更喜欢哪种及原因。",
+    model: "I prefer the train because it's more comfortable. In my opinion, it's also more convenient.",
+    keywords: ["prefer", "because", "in my opinion", "comfortable"],
+    writing: "写一段四句短文，比较两种交通方式并说明理由。",
+    quiz: {
+      q: "I prefer the train ___ it's more comfortable.",
+      options: ["because", "but", "so"], answer: 0,
+      why: "because 用来引出原因。"
+    }
+  },
+  {
+    id: 16, level: "B1 入门", title: "提出建议与解决问题",
+    goal: "讨论一个简单问题、提出建议，并写一封简短请求邮件。",
+    dialogue: [
+      ["A", "We might miss the bus."], ["B", "If we leave now, we'll catch it."],
+      ["A", "Good idea. Could you check the time?"], ["B", "Sure. I'll check it now."]
+    ],
+    phrases: [
+      ["If we ..., we'll ...", "如果我们……，我们就会……"],
+      ["Could you help me with ...?", "你能帮我处理……吗？"],
+      ["One possible solution is ...", "一种可行的解决方法是……"]
+    ],
+    words: [
+      ["solution", "解决方法", "We need a better solution."],
+      ["problem", "问题", "Let's talk about the problem."],
+      ["perhaps", "也许；可能", "Perhaps we can leave earlier."],
+      ["available", "有空的；可用的", "Are you available tomorrow?"]
+    ],
+    grammar: "真实条件句常见结构：If + 一般现在时，主句 + will + 动词原形。\n例如：If we leave early, we'll catch the bus。",
+    prompt: "说一个小问题，提出一个建议，并用 If... 描述可能的结果。",
+    model: "We might be late. If we leave now, we'll catch the bus. Could you check the time?",
+    keywords: ["if", "we'll", "could you", "check"],
+    writing: "写一封简短英语邮件，请老师或同事帮你解决一个小问题。",
+    quiz: {
+      q: "If we ___ early, we'll catch the bus.",
+      options: ["leave", "left", "will leave"], answer: 0,
+      why: "真实条件句的 if 从句通常用一般现在时：If we leave..."
+    }
+  }
+];
+
+const groups = [
+  { title: "第一阶段 · 起步", level: "A0", description: "问候、拼写、时间与身边的人。", ids: [1, 2, 3, 4] },
+  { title: "第二阶段 · 日常基础", level: "A1", description: "练习日常习惯、点单、问路与购物。", ids: [5, 6, 7, 8] },
+  { title: "第三阶段 · 实用交流", level: "A2", description: "讲过去、谈计划、旅行求助与健康建议。", ids: [9, 10, 11, 12] },
+  { title: "第四阶段 · B1 表达入门", level: "B1 入门", description: "谈经历、讲故事、表达观点并解决问题。", ids: [13, 14, 15, 16] }
+];
+
+const STORAGE_KEY = "stepEnglishPrototypeV1";
+
+function freshState() {
+  return {
+    page: "learn",
+    current: 1,
+    done: [],
+    quiz: {},
+    notes: {},
+    speech: {},
+    feedback: {},
+    reviews: {},
+    reviewDay: "",
+    reviewNewCount: 0,
+    slow: true
+  };
+}
+
+function loadState() {
+  const base = freshState();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {
+      ...base,
+      ...saved,
+      done: Array.isArray(saved.done) ? saved.done : [],
+      quiz: saved.quiz || {},
+      notes: saved.notes || {},
+      speech: saved.speech || {},
+      feedback: saved.feedback || {},
+      reviews: saved.reviews || {}
+    };
+  } catch (_) {
+    return base;
+  }
+}
+
+let state = loadState();
+let reviewRevealed = false;
+let lastReviewKey = "";
+
+if (!lessons.some(l => l.id === Number(state.current))) state.current = 1;
+if (!["learn", "course", "review", "roadmap"].includes(state.page)) state.page = "learn";
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
+function currentLesson() {
+  return lessons.find(l => l.id === Number(state.current)) || lessons[0];
+}
+
+function countWords(text) {
+  return (String(text || "").match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) || []).length;
+}
+
+function dayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function allReviewCards() {
+  const cards = [];
+  for (const lesson of lessons) {
+    lesson.words.forEach((word, index) => {
+      cards.push({
+        key: `${lesson.id}:${index}`,
+        lesson,
+        word
+      });
+    });
+  }
+  return cards;
+}
+
+function getNextReviewCard() {
+  const cards = allReviewCards();
+  const now = Date.now();
+
+  const due = cards
+    .filter(card => {
+      const record = state.reviews[card.key];
+      return record && Date.parse(record.due) <= now;
+    })
+    .sort((a, b) => Date.parse(state.reviews[a.key].due) - Date.parse(state.reviews[b.key].due));
+
+  if (due.length) return due[0];
+
+  const todayCount = state.reviewDay === dayKey() ? Number(state.reviewNewCount || 0) : 0;
+  if (todayCount >= 10) return null;
+
+  return cards.find(card => !state.reviews[card.key]) || null;
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    alert("这个浏览器没有可用的英语朗读功能。请换用较新的 Chrome、Edge 或 Safari。");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(String(text || ""));
+  utterance.lang = "en-US";
+  utterance.rate = state.slow ? 0.78 : 0.96;
+
+  const voices = window.speechSynthesis.getVoices();
+  const voice = voices.find(v => v.lang && v.lang.toLowerCase() === "en-us")
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+  if (voice) utterance.voice = voice;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function renderLearn() {
+  const l = currentLesson();
+  const doneCount = state.done.length;
+  const percent = Math.round(doneCount / lessons.length * 100);
+  const quizState = state.quiz[l.id];
+  const isDone = state.done.includes(l.id);
+  const speechText = state.speech[l.id] || "";
+  const noteText = state.notes[l.id] || "";
+
+  const dialogue = l.dialogue.map((line, index) => `
+    <div class="dialogue-line">
+      <span class="speaker">${esc(line[0])}</span>
+      <span class="english">${esc(line[1])}</span>
+      <button class="light-button" data-action="audio-line" data-index="${index}" aria-label="播放这句话">🔊</button>
+    </div>
+  `).join("");
+
+  const phrases = l.phrases.map((item, index) => `
+    <div class="phrase-row">
+      <div><strong>${esc(item[0])}</strong><small>${esc(item[1])}</small></div>
+      <button class="light-button" data-action="audio-phrase" data-index="${index}" aria-label="播放短语">🔊</button>
+    </div>
+  `).join("");
+
+  const words = l.words.map((item, index) => `
+    <div class="word-card">
+      <strong>${esc(item[0])}</strong>
+      <small>${esc(item[1])}</small>
+      <div class="word-example">${esc(item[2])}</div>
+      <button class="light-button" data-action="audio-word" data-index="${index}" aria-label="播放单词">🔊</button>
+    </div>
+  `).join("");
+
+  const options = l.quiz.options.map((option, index) => {
+    const chosen = quizState && quizState.choice === index;
+    const correct = quizState && quizState.correct && index === l.quiz.answer;
+    const disabled = quizState && quizState.correct;
+    return `
+      <button class="option ${chosen ? "chosen" : ""} ${correct ? "correct" : ""}"
+        data-action="answer" data-index="${index}" ${disabled ? "disabled" : ""}>
+        ${String.fromCharCode(65 + index)}. ${esc(option)}
+      </button>
+    `;
+  }).join("");
+
+  let quizFeedback = "";
+  if (quizState && quizState.correct) {
+    quizFeedback = `<div class="feedback">答对了。${esc(l.quiz.why)}</div>`;
+  } else if (quizState) {
+    quizFeedback = `<div class="feedback error">还不对，再试一次。先检查句子的意思和语法。</div>`;
+  }
+
+  return `
+    <section class="hero">
+      <div>
+        <div class="eyebrow">${esc(l.level)} · 第 ${l.id} / ${lessons.length} 课</div>
+        <h1>${esc(l.title)}</h1>
+        <p>${esc(l.goal)}</p>
+      </div>
+      <div class="hero-stat">
+        <strong>${doneCount} / ${lessons.length} 课完成</strong>
+        <div class="progress"><span style="width:${percent}%"></span></div>
+        <small>已完成 ${percent}% · 进度保存在当前浏览器</small>
+      </div>
+    </section>
+
+    <div class="lesson-nav">
+      <div class="nav-group">
+        <button class="secondary" data-action="prev" ${l.id === 1 ? "disabled" : ""}>← 上一课</button>
+        <span class="small-text">第 ${l.id} 课，共 ${lessons.length} 课</span>
+        <button class="secondary" data-action="next" ${l.id === lessons.length ? "disabled" : ""}>下一课 →</button>
+      </div>
+      <button class="light-button" data-action="toggle-rate">
+        🔊 朗读速度：${state.slow ? "慢速" : "正常"}
+      </button>
+    </div>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">1</span>
+        <div>
+          <h2>听对话，再跟读</h2>
+          <div class="small-text">先听大意，再逐句跟读。按 🔊 可单独播放句子。</div>
+        </div>
+      </div>
+      <div class="dialogue-list">${dialogue}</div>
+      <div class="button-row" style="margin-top:12px">
+        <button class="secondary" data-action="audio-dialogue">▶ 播放整段对话</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">2</span>
+        <div><h2>今天最有用的表达</h2><div class="small-text">先读英语，想一想意思，再看中文。</div></div>
+      </div>
+      <div class="phrase-list">${phrases}</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">3</span>
+        <div><h2>核心词汇</h2><div class="small-text">点击 🔊 听发音；词汇也会进入“词卡复习”。</div></div>
+      </div>
+      <div class="word-grid">${words}</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">4</span>
+        <div><h2>语法只学一个重点</h2><div class="small-text">先理解这条规则，再把它用到自己的句子里。</div></div>
+      </div>
+      <div class="grammar">${esc(l.grammar)}</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">5</span>
+        <div><h2>开口练习</h2><div class="small-text">尽量先不看范例。内容检查只看识别出的文字，不评判口音。</div></div>
+      </div>
+      <p class="task-prompt">${esc(l.prompt)}</p>
+      <div class="button-row" style="margin-bottom:10px">
+        <button class="secondary" data-action="mic">🎙️ 用语音识别输入</button>
+        <button class="light-button" data-action="audio-model">🔊 听示范</button>
+        <button class="light-button" data-action="check-speech">检查练习内容</button>
+      </div>
+      <textarea class="text-box" data-speech="${l.id}" placeholder="可以先自己说；如果语音识别可用，识别结果会显示在这里。">${esc(speechText)}</textarea>
+      ${state.feedback[l.id] ? `<div class="feedback">${esc(state.feedback[l.id])}</div>` : ""}
+      <details>
+        <summary>展开参考答案</summary>
+        <p>${esc(l.model)}</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">6</span>
+        <div><h2>写几句并保存</h2><div class="small-text">写完后读一遍。文本会保存在当前浏览器。</div></div>
+      </div>
+      <p class="task-prompt">${esc(l.writing)}</p>
+      <textarea class="text-box" data-write="${l.id}" placeholder="在这里写英语……">${esc(noteText)}</textarea>
+      <div class="small-text" style="margin-top:6px">约 <span id="writeCount">${countWords(noteText)}</span> 个英文词</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="step-number">7</span>
+        <div><h2>一分钟小测</h2><div class="small-text">选一个答案。答对后即可标记本课完成。</div></div>
+      </div>
+      <p class="task-prompt">${esc(l.quiz.q)}</p>
+      <div class="option-list">${options}</div>
+      ${quizFeedback}
+    </section>
+
+    <div class="finish-row">
+      <div class="small-text">
+        ${isDone ? "本课已完成。想继续时，可以进入下一课。" : "建议：听一遍、开口说一遍、写几句，再完成小测。"}
+      </div>
+      ${
+        isDone
+          ? (l.id < lessons.length
+            ? `<button class="primary" data-action="next">继续下一课 →</button>`
+            : `<button class="secondary" data-page="course">查看课程目录</button>`)
+          : `<button class="primary" data-action="complete" ${quizState && quizState.correct ? "" : "disabled"}>通过小测并完成本课</button>`
+      }
+    </div>
+  `;
+}
+
+function renderCourse() {
+  const doneCount = state.done.length;
+  const percent = Math.round(doneCount / lessons.length * 100);
+
+  const modules = groups.map(group => {
+    const rows = group.ids.map(id => {
+      const lesson = lessons.find(l => l.id === id);
+      const done = state.done.includes(id);
+      const selected = Number(state.current) === id;
+      return `
+        <button class="lesson-row ${selected ? "selected" : ""}" data-action="open" data-id="${id}">
+          <span class="lesson-num">${String(id).padStart(2, "0")}</span>
+          <span><strong>${esc(lesson.title)}</strong><small>${esc(lesson.goal)}</small></span>
+          <span class="status">${done ? "✓ 已完成" : "开始学习 →"}</span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <section class="module">
+        <div class="module-head">
+          <h2>${esc(group.title)} <span class="small-text">· ${esc(group.level)}</span></h2>
+          <p>${esc(group.description)}</p>
+        </div>
+        ${rows}
+      </section>
+    `;
+  }).join("");
+
+  return `
+    <div class="page-heading">
+      <h1>课程目录</h1>
+      <p>按顺序学习，也可以点任意一课开始。学过的内容不会被锁住。</p>
+    </div>
+    <section class="card">
+      <strong>整体进度：${doneCount} / ${lessons.length} 课</strong>
+      <div class="progress" style="background:#e8ecf6"><span style="width:${percent}%;background:#5574df"></span></div>
+      <span class="small-text">完成小测后，回到课程页标记本课完成。</span>
+    </section>
+    ${modules}
+    <div class="notice">这版包含 16 个可互动的核心单元，是课程原型，不等于完整 B1 教材。完整到 B1 还需要更多分级听力、阅读、词汇和反复练习。</div>
+  `;
+}
+
+function renderReview() {
+  const cards = allReviewCards();
+  const card = getNextReviewCard();
+  const now = Date.now();
+  const dueCount = cards.filter(c => state.reviews[c.key] && Date.parse(state.reviews[c.key].due) <= now).length;
+  const mastered = Object.values(state.reviews).filter(r => Number(r.interval) > 0).length;
+  const todayCount = state.reviewDay === dayKey() ? Number(state.reviewNewCount || 0) : 0;
+
+  if (!card) {
+    return `
+      <div class="page-heading">
+        <h1>词卡复习</h1>
+        <p>先回忆英文，再翻开看中文。记住的词会隔一段时间再次出现。</p>
+      </div>
+      <section class="card">
+        <span class="small-text">今天已练新词：${todayCount} / 10 · 已进入复习计划：${mastered} 个 · 当前到期：${dueCount} 个</span>
+      </section>
+      <div class="empty-state">
+        <h2>这次的卡片练完了 🎉</h2>
+        <p class="muted">如果没有到期卡片，明天再来复习。每天最多加入 10 个新词。</p>
+        <button class="primary" data-page="learn">回到今日学习</button>
+      </div>
+    `;
+  }
+
+  if (lastReviewKey !== card.key) {
+    lastReviewKey = card.key;
+    reviewRevealed = false;
+  }
+
+  return `
+    <div class="page-heading">
+      <h1>词卡复习</h1>
+      <p>先回忆英文，再翻开看中文。记住的词会隔一段时间再次出现。</p>
+    </div>
+    <section class="card">
+      <span class="small-text">
+        今天已练新词：${todayCount} / 10 · 已进入复习计划：${mastered} 个 · 当前到期：${dueCount} 个
+      </span>
+    </section>
+    <div class="flashcard">
+      <div class="small-text">${esc(card.lesson.level)} · ${esc(card.lesson.title)}</div>
+      <h2>${esc(card.word[0])}</h2>
+      <button class="secondary" data-action="audio-review">🔊 听发音和例句</button>
+      ${
+        reviewRevealed
+          ? `<div class="back">
+              <div class="translation-big">${esc(card.word[1])}</div>
+              <div class="english" style="margin-top:8px">${esc(card.word[2])}</div>
+            </div>`
+          : `<p class="muted">想一想它的意思，再翻开卡片。</p>`
+      }
+      <div class="flash-controls">
+        ${reviewRevealed
+          ? `<button class="danger" data-action="review-again">没记住，再练</button>
+             <button class="primary" data-action="review-known">记住了</button>`
+          : `<button class="primary" data-action="flip">显示中文</button>`
+        }
+      </div>
+    </div>
+    <p class="small-text" style="text-align:center">复习间隔会逐渐拉长。按“没记住”后，卡片约 10 分钟后再出现。</p>
+  `;
+}
+
+function renderRoadmap() {
+  return `
+    <div class="page-heading">
+      <h1>怎么学得更快、更扎实</h1>
+      <p>效率来自稳定练习、主动回忆和实际输出，不是单纯多看视频。</p>
+    </div>
+
+    <section class="card">
+      <h2>每天建议 90–120 分钟</h2>
+      <table class="schedule">
+        <thead><tr><th>时间</th><th>做什么</th><th>怎么做</th></tr></thead>
+        <tbody>
+          <tr><td>10 分钟</td><td>回忆旧内容</td><td>先不看答案，回忆昨天的词和句子，再检查。</td></tr>
+          <tr><td>20 分钟</td><td>学习一课</td><td>先听，再看对话和语法；一课只抓一个重点。</td></tr>
+          <tr><td>20 分钟</td><td>听力与跟读</td><td>先听大意，再逐句跟读；最后尝试不看文本重听。</td></tr>
+          <tr><td>20 分钟</td><td>开口表达</td><td>用自己的信息回答问题，不要只背标准答案。</td></tr>
+          <tr><td>10–20 分钟</td><td>阅读与写作</td><td>读短文，写几句自己的内容，再修改并重写。</td></tr>
+          <tr><td>10 分钟</td><td>词卡复习</td><td>每天加入少量新词，优先复习已经到期的卡片。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>一周安排</h2>
+      <p>周一到周四学新内容；周五把本周表达用于完整对话；周六复习并录一段口语；周日休息或轻松听英语。尽量每周至少进行一次真人英语对话。</p>
+    </section>
+
+    <section class="card">
+      <h2>如何理解这版课程</h2>
+      <p>当前原型有 16 个可练习的核心单元，演示从 A0 起步到 B1 入门常见的语法、场景和学习功能。它不是完整的 8–12 个月课程，也不能单独保证达到 B1。完整课程还需要持续增加分级音频、阅读材料、写作反馈、更多单元和真人交流。</p>
+      <p class="small-text">朗读使用设备或浏览器的英语语音。语音识别并非所有浏览器都支持；麦克风功能通常需要在 HTTPS 网页或支持的浏览器环境中运行。语音识别文字不等于准确的发音评分。</p>
+    </section>
+
+    <section class="card">
+      <h2>和刷短视频怎么搭配？</h2>
+      <p>这套课程用来决定“先学什么、怎么复习、怎么输出”；B 站、短视频和影视内容可以用来增加兴趣和接触真实英语。看懂视频不代表自己已经会说，最好把听到的表达拿来做口语或写作练习。</p>
+      <button class="danger" data-action="reset">清除本机学习记录</button>
+    </section>
+  `;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.page === "course") app.innerHTML = renderCourse();
+  else if (state.page === "review") app.innerHTML = renderReview();
+  else if (state.page === "roadmap") app.innerHTML = renderRoadmap();
+  else app.innerHTML = renderLearn();
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === state.page);
+  });
+}
+
+function checkSpeech() {
+  const l = currentLesson();
+  const text = String(state.speech[l.id] || "").trim();
+
+  if (!text) {
+    state.feedback[l.id] = "先在输入框写下你说的内容，或使用语音识别，再点击检查。";
+    saveState();
+    render();
+    return;
+  }
+
+  const normalize = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normalizedText = normalize(text);
+  const matched = l.keywords.filter(keyword => normalizedText.includes(normalize(keyword)));
+  const words = countWords(text);
+
+  state.feedback[l.id] =
+    `文字约 ${words} 个英文词；覆盖 ${matched.length}/${l.keywords.length} 个本课目标表达。` +
+    `这只检查文字内容，不评判口音或发音。` +
+    (matched.length >= 2 ? "不错，可以尝试不看范例再说一次。" : "可以再加上本课的核心表达，然后重说一次。");
+
+  saveState();
+  render();
+}
+
+function startSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    const l = currentLesson();
+    state.feedback[l.id] = "这个浏览器暂不支持语音识别。你仍可以直接在下方输入自己说的话，再点击“检查练习内容”。";
+    saveState();
+    render();
+    return;
+  }
+
+  const lessonId = currentLesson().id;
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    state.speech[lessonId] = transcript;
+    state.feedback[lessonId] = "语音识别结果已填入。请检查文字是否正确，再尝试自己复述。";
+    saveState();
+    render();
+  };
+
+  recognition.onerror = event => {
+    alert(`语音识别没有成功：${event.error || "请检查麦克风权限，或直接输入练习内容。"}`);
+  };
+
+  try {
+    recognition.start();
+  } catch (_) {
+    alert("无法启动语音识别。请检查浏览器麦克风权限，或直接输入练习内容。");
+  }
+}
+
+function markReview(remembered) {
+  const card = getNextReviewCard();
+  if (!card) return;
+
+  const now = Date.now();
+  const previous = state.reviews[card.key];
+
+  if (!previous) {
+    if (state.reviewDay !== dayKey()) {
+      state.reviewDay = dayKey();
+      state.reviewNewCount = 0;
+    }
+    state.reviewNewCount = Number(state.reviewNewCount || 0) + 1;
+  }
+
+  if (remembered) {
+    const oldInterval = previous ? Number(previous.interval || 0) : 0;
+    const nextInterval = oldInterval === 0 ? 1
+      : oldInterval === 1 ? 3
+      : oldInterval === 3 ? 7
+      : oldInterval === 7 ? 14
+      : 30;
+
+    state.reviews[card.key] = {
+      interval: nextInterval,
+      due: new Date(now + nextInterval * 24 * 60 * 60 * 1000).toISOString(),
+      reps: Number(previous?.reps || 0) + 1
+    };
+  } else {
+    state.reviews[card.key] = {
+      interval: 0,
+      due: new Date(now + 10 * 60 * 1000).toISOString(),
+      reps: Number(previous?.reps || 0) + 1
+    };
+  }
+
+  reviewRevealed = false;
+  saveState();
+  render();
+}
+
+document.addEventListener("input", event => {
+  const target = event.target;
+
+  if (target.matches("[data-write]")) {
+    const id = target.dataset.write;
+    state.notes[id] = target.value;
+    saveState();
+    const counter = document.getElementById("writeCount");
+    if (counter) counter.textContent = countWords(target.value);
+  }
+
+  if (target.matches("[data-speech]")) {
+    state.speech[target.dataset.speech] = target.value;
+    saveState();
+  }
+});
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  if (button.dataset.page) {
+    state.page = button.dataset.page;
+    saveState();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const action = button.dataset.action;
+  if (!action) return;
+
+  const l = currentLesson();
+
+  switch (action) {
+    case "open":
+      state.current = Number(button.dataset.id);
+      state.page = "learn";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      break;
+
+    case "prev":
+      if (l.id > 1) state.current = l.id - 1;
+      saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+      break;
+
+    case "next":
+      if (l.id < lessons.length) state.current = l.id + 1;
+      saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+      break;
+
+    case "toggle-rate":
+      state.slow = !state.slow;
+      saveState(); render();
+      break;
+
+    case "audio-line":
+      speak(l.dialogue[Number(button.dataset.index)][1]);
+      break;
+
+    case "audio-dialogue":
+      speak(l.dialogue.map(line => line[1]).join(" "));
+      break;
+
+    case "audio-phrase":
+      speak(l.phrases[Number(button.dataset.index)][0]);
+      break;
+
+    case "audio-word": {
+      const word = l.words[Number(button.dataset.index)];
+      speak(`${word[0]}. ${word[2]}`);
+      break;
+    }
+
+    case "audio-model":
+      speak(l.model);
+      break;
+
+    case "mic":
+      startSpeechRecognition();
+      break;
+
+    case "check-speech":
+      checkSpeech();
+      break;
+
+    case "answer": {
+      const quiz = state.quiz[l.id];
+      if (quiz && quiz.correct) break;
+      const choice = Number(button.dataset.index);
+      state.quiz[l.id] = { choice, correct: choice === l.quiz.answer };
+      saveState();
+      render();
+      break;
+    }
+
+    case "complete":
+      if (state.quiz[l.id] && state.quiz[l.id].correct && !state.done.includes(l.id)) {
+        state.done.push(l.id);
+        saveState();
+        render();
+      }
+      break;
+
+    case "flip":
+      reviewRevealed = true;
+      render();
+      break;
+
+    case "audio-review": {
+      const card = getNextReviewCard();
+      if (card) speak(`${card.word[0]}. ${card.word[2]}`);
+      break;
+    }
+
+    case "review-known":
+      markReview(true);
+      break;
+
+    case "review-again":
+      markReview(false);
+      break;
+
+    case "reset":
+      if (confirm("确定清除当前浏览器里的课程进度、练习文本和词卡记录吗？")) {
+        state = freshState();
+        reviewRevealed = false;
+        lastReviewKey = "";
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      break;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
